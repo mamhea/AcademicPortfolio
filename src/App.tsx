@@ -11,9 +11,11 @@ import "./App.css";
 
 const Home = lazy(() => import("./pages/Home"));
 
-const Profile = lazy(() => import("./pages/profile"));
+const Profile = lazy(() => import("./pages/Profile"));
 
 const Education = lazy(() => import("./pages/Education"));
+
+const Projects = lazy(() => import("./pages/Projects"));
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -32,7 +34,6 @@ interface PageConfig {
 
 const pages: PageConfig[] = [
   { path: "/research", title: "研究歷程" },
-  { path: "/projects", title: "專案作品" },
   { path: "/achievements", title: "學術成就" },
   { path: "/interview", title: "面試資料" },
   { path: "/resume", title: "個人履歷" },
@@ -64,6 +65,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<Profile />} />
           <Route path="/education" element={<Education />} />
+          <Route path="/projects" element={<Projects />} />
 
           {pages.map((page) => (
             <Route
